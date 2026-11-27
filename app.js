@@ -15,11 +15,11 @@ function renderProducts(){
       <div class="product-image">
         <img src="${p.image}" alt="${p.nameAr}" loading="lazy">
         <span class="product-tag">${p.tag || "هودي"}</span>
-        <div class="quick-view">${p.kind === "custom" ? "اختار اللون وارفع تصميمك +" : "اختار المقاس واطلب ↗️"}</div>
+        <div class="quick-view">${p.kind === "custom" ? "اختار اللون وارفع تصميمك +" : "اطلب المنتج ↗️"}</div>
       </div>
       <div class="product-info">
-        <div><h3>${p.nameAr}</h3><p>${p.kind === "custom" ? "ميلتون قطن 100% · طباعة حسب الطلب" : `هودي ميلتون قطن 100% · ${p.colors[0].nameAr}`}</p></div>
-        <div class="product-price">${p.price} جنيه</div>
+        <div><h3>${p.nameAr}</h3><p>${p.kind === "custom" ? "ميلتون قطن 100% · طباعة حسب الطلب" : "هودي بتصميم مطبوع"}</p></div>
+        <div class="product-price">${p.price ? `${p.price} جنيه` : ""}</div>
       </div>
     </article>`).join("");
   $("#resultCount").textContent = `${products.length} PRODUCTS`;
@@ -54,10 +54,10 @@ function openProduct(id){
   $("#modalThumbnails").querySelectorAll(".modal-thumb").forEach(b => b.addEventListener("click", () => setMainImage(selectedProduct.colors.find(c => c.name === b.dataset.color))));
   const custom = selectedProduct.kind === "custom";
   document.querySelectorAll(".custom-only").forEach(el => el.hidden = !custom);
-  $("#addToCart").textContent = "أضف إلى السلة ＋";
+  $("#addToCart").textContent = custom ? "أضف إلى السلة ＋" : "استفسر عن المنتج على واتساب ↗";
   $(".product-description").textContent = custom
-    ? "هودي ميلتون قطن 100% سادة — اطلب طباعتك الخاصة وارفع صورة التصميم."
-    : `هودي ميلتون قطن 100% بتصميم ${selectedProduct.nameAr}.`;
+    ? "هودي ميلتون قطن 100% سادة — الطباعة حسب الطلب."
+    : "هودي بتصميم مطبوع. السعر 700 جنيه.";
   $(".product-modal-price").textContent = `${selectedProduct.price} جنيه`;
   setMainImage(selectedProduct.colors[0]);
   modal.classList.add("show"); overlay.classList.add("show");
@@ -82,10 +82,15 @@ function updateCart(){
 }
 function addSelectedToCart(){
   if(!selectedProduct || !selectedColor) return;
+  if(selectedProduct.kind !== "custom"){
+    const msg = `مرحباً STX STORE، أريد الاستفسار عن ${selectedProduct.nameAr} باللون ${selectedColor.nameAr}. من فضلكم ابعتولي السعر والمقاسات المتاحة.`;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+    return;
+  }
   const size = $("#sizeSelect").value;
   if(!size){$("#sizeSelect").focus();$("#sizeSelect").style.borderColor="#a04444";return;}
   $("#sizeSelect").style.borderColor="";
-  if(selectedProduct.kind === "custom" && !selectedDesignFile){$("#designUpload").focus();alert("من فضلك ارفع صورة التصميم اللي عايز تطبعه على الهودي.");return;}
+  if(!selectedDesignFile){$("#designUpload").focus();alert("من فضلك ارفع صورة التصميم اللي عايز تطبعه على الهودي.");return;}
   const qty = Math.max(1,Math.min(10,Number($("#qtySelect").value)||1));
   cart.push({id:selectedProduct.id,nameAr:selectedProduct.nameAr,colorAr:selectedColor.nameAr,size,qty,image:selectedColor.image,price:selectedProduct.price,designFile:selectedDesignFile});
   updateCart(); closePanels();
@@ -93,16 +98,14 @@ function addSelectedToCart(){
 }
 async function checkout(){
   if(!cart.length){alert("أضف المنتج إلى السلة أولاً.");return;}
-  const lines = cart.map((p,i)=>`${i+1}. ${p.nameAr} — اللون: ${p.colorAr} — المقاس: ${p.size} — الكمية: ${p.qty}`).join("\n");
-  const total = cart.reduce((n,p)=>n+p.qty*p.price,0);
-  const msg = `مرحبًا STX STORE\nأريد تأكيد الطلب:\n\n1. نوع الأوردر:\n${lines}\n\nالإجمالي: ${total} جنيه\n\nالاسم:\nالمحافظة:\nالعنوان:\nرقم الهاتف:`;
+  const lines = cart.map((p,i)=>`${i+1}) ${p.nameAr} - اللون: ${p.colorAr} - المقاس: ${p.size} - الكمية: ${p.qty} - السعر: ${p.price} جنيه`).join("\n");
+  const msg = `مرحباً STX STORE، أريد تأكيد الطلب:\n${lines}\n\nإجمالي المنتجات: ${cart.reduce((n,p)=>n+p.qty*p.price,0)} جنيه.\nصورة التصميم المطلوب طباعته مرفقة مع المشاركة.`;
   const files = cart.map(x=>x.designFile).filter(Boolean);
   if(files.length && navigator.share && navigator.canShare && navigator.canShare({files})){
     try { await navigator.share({title:"طلب STX STORE",text:msg,files}); return; }
     catch(e){ if(e.name==="AbortError") return; }
   }
-  const attachmentNote = files.length ? "\n\nمن فضلك أرفق صورة التصميم في الرسالة قبل الإرسال." : "";
-  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg+attachmentNote)}`,"_blank","noopener");
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg+"\nمن فضلكم، سأرسل صورة التصميم في الرسالة التالية.")}`,"_blank","noopener");
 }
 $("#searchInput").addEventListener("input",e=>{
   const q=e.target.value.trim().toLowerCase();
