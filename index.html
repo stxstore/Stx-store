@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="STX STORE — ملابس كاجوال بتصميم عصري. اكتشف الهوديز والموديلات الجديدة.">
+  <title>STX STORE | Wear Your Edge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">STX STORE <span>—</span> YOUR EVERYDAY STYLE, REDEFINED</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="STX Store home">
+      <span class="brand-mark">STX</span><span class="brand-sub">STORE<span class="brand-line"></span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="nav-link active">الرئيسية</a>
+      <a href="#shop" class="nav-link">Hoodies</a>
+      <a href="#contact" class="nav-link">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      <button class="cart-btn" id="openCart" aria-label="سلة التسوق"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.1 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span>السلة</span><b id="cartCount">0</b></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THE NEW STANDARD</p>
+        <h1>WEAR YOUR<br><em>OWN EDGE.</em></h1>
+        <p class="hero-ar">ستايلك مش مجرد لبس... ده طريقتك في التعبير عن نفسك.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-light">تسوق المجموعة <span>↙</span></a>
+          <a href="#collections" class="text-link">اكتشف المجموعات <span>←</span></a>
+        </div>
+        <div class="hero-meta"><span>STX / 001</span><span>CASUALWEAR · EGYPT</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-ring"></div>
+        <div class="hero-image-frame"><img src="assets/hoodie-olive.jpeg" alt="STX burgundy hoodie collection"></div>
+        <div class="floating-label"><small>STX ESSENTIALS</small><strong>BUILT FOR<br>EVERY DAY.</strong></div>
+        <div class="vertical-note">STREET / EVERYDAY / ESSENTIAL</div>
+      </div>
+      <div class="hero-bottom"><span>01 — 30</span><span class="scroll-cue">SCROLL TO EXPLORE ↓</span><span>EST. STX STORE</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Brand statement"><div class="ticker-track"><span>OWN YOUR STYLE</span><i>✳</i><span>MOVE DIFFERENT</span><i>✳</i><span>STX STORE</span><i>✳</i><span>OWN YOUR STYLE</span><i>✳</i><span>MOVE DIFFERENT</span><i>✳</i></div></section>
+
+    <section class="section shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow dark-eye">THE DROP / 01</p><h2>اختار <em>ستايلك.</em></h2><p class="section-sub">كل موديلات الهودي المرسلة، بالإضافة إلى هودي الميلتون السادة للطباعة حسب الطلب.</p></div>
+        <div class="heading-side"><span>HOODIE COLLECTION</span><span class="heading-line"></span><span id="resultCount">06 MODELS</span></div>
+      </div>
+      <div class="shop-toolbar">
+        
+        <div class="search-box" id="searchBox"><input id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"><span>⌕</span></div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><span>STX / SOON</span><h3>المجموعة دي جاية قريب</h3><p>تابعنا أو ابعتلنا على واتساب علشان تعرف أول ما الموديلات تنزل.</p><a class="btn btn-outline" href="https://wa.me/201029056237" target="_blank" rel="noopener">تواصل معنا</a></div>
+    </section>
+
+<section class="brand-note">
+      <div class="note-symbol">STX<span>®</span></div>
+      <div><p class="eyebrow">LESS, BUT BETTER.</p><h2>THE DETAILS<br>MAKE THE <em>DIFFERENCE.</em></h2></div>
+      <p class="note-copy">اختيارات بسيطة. حضور أقوى. اكتشف قطع STX اللي تناسب يومك وتكمل طريقتك.</p>
+    </section>
+
+    <section class="contact-strip" id="contact">
+      <div><p class="eyebrow">NEED HELP?</p><h2>LET'S TALK<br><em>STYLE.</em></h2><p>للطلب والاستفسار عن الأسعار والمقاسات، كلمنا مباشرة.</p></div>
+      <a href="https://wa.me/201029056237?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20STX%20STORE%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA" class="whatsapp-cta" target="_blank" rel="noopener"><span>WHATSAPP / 01029056237</span><b>ابدأ محادثة <strong>↗</strong></b></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">STX</span><span class="brand-sub">STORE<span class="brand-line"></span></span></a>
+    <span>© 2026 STX STORE. ALL RIGHTS RESERVED.</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="drawer-head"><div><p class="eyebrow dark-eye">YOUR SELECTION</p><h3>سلة التسوق <span id="drawerCount">(0)</span></h3></div><button class="close-btn" id="closeCart" aria-label="إغلاق">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty">لسه ما أضفتش أي منتجات للسلة.</div></div>
+    <div class="drawer-foot"><p>الأسعار وتأكيد التوفر يتم تأكيدها مع فريق STX على واتساب.</p><button class="btn btn-dark full-btn" id="checkoutBtn">إرسال الطلب على واتساب <span>↗</span></button></div>
+  </aside>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج">
+    <button class="close-btn modal-close" id="closeModal">×</button>
+    <div class="modal-image"><img id="modalImage" src="" alt=""><div class="modal-thumbnails" id="modalThumbnails"></div></div>
+    <div class="modal-info">
+      <p class="eyebrow dark-eye">STX CUSTOM PRINT</p><h3 id="modalName">هودي ميلتون قطن 100%</h3>
+      <p id="modalColor" class="modal-color"></p>
+      <p class="product-description">هودي ميلتون قطن 100% سادة — الطباعة حسب الطلب.</p>
+      <p class="product-modal-price">800 جنيه</p>
+      <label>اختار اللون</label><div class="color-options" id="colorOptions"></div>
+      <label class="custom-only" for="sizeSelect">اختار المقاس</label><select class="custom-only" id="sizeSelect"><option value="">اختار المقاس</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select>
+      <label class="custom-only" for="designUpload">ارفع صورة التصميم اللي عايز تطبعه</label><input class="custom-only" id="designUpload" class="design-upload" type="file" accept="image/*">
+      <div id="uploadPreview" class="upload-preview custom-only">اختار صورة من جهازك لإرفاقها مع طلبك</div>
+      <label class="custom-only" for="qtySelect">الكمية</label><div class="qty-control custom-only"><button id="qtyMinus">−</button><input id="qtySelect" value="1" min="1" max="10" type="number"><button id="qtyPlus">+</button></div>
+      <button class="btn btn-dark full-btn" id="addToCart">أضف إلى السلة <span>＋</span></button>
+      <small class="modal-hint">بعد فتح واتساب، أرفق صورة التصميم إذا لم تظهر تلقائيًا في المشاركة.</small>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
