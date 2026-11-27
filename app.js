@@ -15,11 +15,11 @@ function renderProducts(){
       <div class="product-image">
         <img src="${p.image}" alt="${p.nameAr}" loading="lazy">
         <span class="product-tag">${p.tag || "هودي"}</span>
-        <div class="quick-view">${p.kind === "custom" ? "اختار اللون وارفع تصميمك +" : "شوف الألوان والتفاصيل +"}</div>
+        <div class="quick-view">${p.kind === "custom" ? "اختار اللون وارفع تصميمك +" : "اطلب المنتج ↗️"}</div>
       </div>
       <div class="product-info">
-        <div><h3>${p.nameAr}</h3><p>${p.kind === "custom" ? "ميلتون قطن 100% · طباعة حسب الطلب" : "تصميم مطبوع · متوفر بألوان متعددة"}</p></div>
-        <div class="product-price">${p.price ? `${p.price} جنيه` : "السعر عند الطلب"}</div>
+        <div><h3>${p.nameAr}</h3><p>${p.kind === "custom" ? "ميلتون قطن 100% · طباعة حسب الطلب" : "هودي بتصميم مطبوع"}</p></div>
+        <div class="product-price">${p.price ? `${p.price} جنيه` : ""}</div>
       </div>
     </article>`).join("");
   $("#resultCount").textContent = `${products.length} PRODUCTS`;
@@ -57,8 +57,8 @@ function openProduct(id){
   $("#addToCart").textContent = custom ? "أضف إلى السلة ＋" : "استفسر عن المنتج على واتساب ↗";
   $(".product-description").textContent = custom
     ? "هودي ميلتون قطن 100% سادة — الطباعة حسب الطلب."
-    : "هودي بتصميم مطبوع. اختار اللون واسألنا عن السعر والمقاسات المتاحة.";
-  $(".product-modal-price").textContent = custom ? "800 جنيه" : "السعر عند الطلب";
+    : "هودي بتصميم مطبوع. السعر 700 جنيه.";
+  $(".product-modal-price").textContent = `${selectedProduct.price} جنيه`;
   setMainImage(selectedProduct.colors[0]);
   modal.classList.add("show"); overlay.classList.add("show");
 }

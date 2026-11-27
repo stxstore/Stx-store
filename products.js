@@ -1,298 +1,590 @@
 window.STX_PRODUCTS = [
   {
-    "id": "hoodie-design-01",
-    "name": "STX Printed Hoodie Design 01",
-    "nameAr": "هودي تصميم رقم 01",
+    "id": "hoodie-01",
+    "name": "My Ghost",
+    "nameAr": "My Ghost",
     "kind": "design",
     "category": "hoodies",
-    "image": "assets/design-01-olive.jpeg",
+    "image": "assets/product-01.jpeg",
     "colors": [
       {
-        "name": "olive",
-        "nameAr": "زيتي",
-        "hex": "#075c48",
-        "image": "assets/design-01-olive.jpeg"
-      },
-      {
-        "name": "burgundy",
-        "nameAr": "برجاندي",
-        "hex": "#71364f",
-        "image": "assets/design-01-burgundy.jpeg"
-      },
-      {
-        "name": "red",
-        "nameAr": "نبيتي",
-        "hex": "#b4002e",
-        "image": "assets/design-01-red.jpeg"
-      },
-      {
-        "name": "white",
-        "nameAr": "أبيض",
-        "hex": "#f3f3f3",
-        "image": "assets/design-01-white.jpeg"
-      },
-      {
-        "name": "bluegray",
-        "nameAr": "جراي مزرق",
-        "hex": "#77849d",
-        "image": "assets/design-01-bluegray.jpeg"
-      },
-      {
-        "name": "black",
-        "nameAr": "أسود",
-        "hex": "#171717",
-        "image": "assets/design-01-black.jpeg"
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-01.jpeg"
       }
     ],
-    "price": null,
+    "price": 700,
     "tag": "تصميم مطبوع"
   },
   {
-    "id": "hoodie-design-02",
-    "name": "STX Printed Hoodie Design 02",
-    "nameAr": "هودي تصميم رقم 02",
+    "id": "hoodie-02",
+    "name": "Tokyo Performance",
+    "nameAr": "Tokyo Performance",
     "kind": "design",
     "category": "hoodies",
-    "image": "assets/design-02-olive.jpeg",
+    "image": "assets/product-02.jpeg",
     "colors": [
       {
-        "name": "olive",
-        "nameAr": "زيتي",
-        "hex": "#075c48",
-        "image": "assets/design-02-olive.jpeg"
-      },
-      {
-        "name": "burgundy",
-        "nameAr": "برجاندي",
-        "hex": "#71364f",
-        "image": "assets/design-02-burgundy.jpeg"
-      },
-      {
-        "name": "red",
-        "nameAr": "نبيتي",
-        "hex": "#b4002e",
-        "image": "assets/design-02-red.jpeg"
-      },
-      {
-        "name": "white",
-        "nameAr": "أبيض",
-        "hex": "#f3f3f3",
-        "image": "assets/design-02-white.jpeg"
-      },
-      {
-        "name": "bluegray",
-        "nameAr": "جراي مزرق",
-        "hex": "#77849d",
-        "image": "assets/design-02-bluegray.jpeg"
-      },
-      {
-        "name": "black",
-        "nameAr": "أسود",
-        "hex": "#171717",
-        "image": "assets/design-02-black.jpeg"
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-02.jpeg"
       }
     ],
-    "price": null,
+    "price": 700,
     "tag": "تصميم مطبوع"
   },
   {
-    "id": "hoodie-design-03",
-    "name": "STX Printed Hoodie Design 03",
-    "nameAr": "هودي تصميم رقم 03",
+    "id": "hoodie-03",
+    "name": "The Miser",
+    "nameAr": "The Miser",
     "kind": "design",
     "category": "hoodies",
-    "image": "assets/design-03-olive.jpeg",
+    "image": "assets/product-03.jpeg",
     "colors": [
       {
-        "name": "olive",
-        "nameAr": "زيتي",
-        "hex": "#075c48",
-        "image": "assets/design-03-olive.jpeg"
-      },
-      {
-        "name": "burgundy",
-        "nameAr": "برجاندي",
-        "hex": "#71364f",
-        "image": "assets/design-03-burgundy.jpeg"
-      },
-      {
-        "name": "red",
-        "nameAr": "نبيتي",
-        "hex": "#b4002e",
-        "image": "assets/design-03-red.jpeg"
-      },
-      {
-        "name": "white",
-        "nameAr": "أبيض",
-        "hex": "#f3f3f3",
-        "image": "assets/design-03-white.jpeg"
-      },
-      {
-        "name": "bluegray",
-        "nameAr": "جراي مزرق",
-        "hex": "#77849d",
-        "image": "assets/design-03-bluegray.jpeg"
-      },
-      {
-        "name": "black",
-        "nameAr": "أسود",
-        "hex": "#171717",
-        "image": "assets/design-03-black.jpeg"
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-03.jpeg"
       }
     ],
-    "price": null,
+    "price": 700,
     "tag": "تصميم مطبوع"
   },
   {
-    "id": "hoodie-design-04",
-    "name": "STX Printed Hoodie Design 04",
-    "nameAr": "هودي تصميم رقم 04",
+    "id": "hoodie-04",
+    "name": "Ghost of Yotei",
+    "nameAr": "Ghost of Yotei",
     "kind": "design",
     "category": "hoodies",
-    "image": "assets/design-04-olive.jpeg",
+    "image": "assets/product-04.jpeg",
     "colors": [
       {
-        "name": "olive",
-        "nameAr": "زيتي",
-        "hex": "#075c48",
-        "image": "assets/design-04-olive.jpeg"
-      },
-      {
-        "name": "burgundy",
-        "nameAr": "برجاندي",
-        "hex": "#71364f",
-        "image": "assets/design-04-burgundy.jpeg"
-      },
-      {
-        "name": "red",
-        "nameAr": "نبيتي",
-        "hex": "#b4002e",
-        "image": "assets/design-04-red.jpeg"
-      },
-      {
-        "name": "white",
-        "nameAr": "أبيض",
-        "hex": "#f3f3f3",
-        "image": "assets/design-04-white.jpeg"
-      },
-      {
-        "name": "bluegray",
-        "nameAr": "جراي مزرق",
-        "hex": "#77849d",
-        "image": "assets/design-04-bluegray.jpeg"
-      },
-      {
-        "name": "black",
-        "nameAr": "أسود",
-        "hex": "#171717",
-        "image": "assets/design-04-black.jpeg"
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-04.jpeg"
       }
     ],
-    "price": null,
+    "price": 700,
     "tag": "تصميم مطبوع"
   },
   {
-    "id": "hoodie-design-05",
-    "name": "STX Printed Hoodie Design 05",
-    "nameAr": "هودي تصميم رقم 05",
+    "id": "hoodie-05",
+    "name": "One Piece",
+    "nameAr": "One Piece",
     "kind": "design",
     "category": "hoodies",
-    "image": "assets/design-05-olive.jpeg",
+    "image": "assets/product-05.jpeg",
     "colors": [
       {
-        "name": "olive",
-        "nameAr": "زيتي",
-        "hex": "#075c48",
-        "image": "assets/design-05-olive.jpeg"
-      },
-      {
-        "name": "burgundy",
-        "nameAr": "برجاندي",
-        "hex": "#71364f",
-        "image": "assets/design-05-burgundy.jpeg"
-      },
-      {
-        "name": "red",
-        "nameAr": "نبيتي",
-        "hex": "#b4002e",
-        "image": "assets/design-05-red.jpeg"
-      },
-      {
-        "name": "white",
-        "nameAr": "أبيض",
-        "hex": "#f3f3f3",
-        "image": "assets/design-05-white.jpeg"
-      },
-      {
-        "name": "bluegray",
-        "nameAr": "جراي مزرق",
-        "hex": "#77849d",
-        "image": "assets/design-05-bluegray.jpeg"
-      },
-      {
-        "name": "black",
-        "nameAr": "أسود",
-        "hex": "#171717",
-        "image": "assets/design-05-black.jpeg"
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-05.jpeg"
       }
     ],
-    "price": null,
+    "price": 700,
     "tag": "تصميم مطبوع"
   },
   {
-    "id": "hoodie-milton-custom",
-    "name": "100% Cotton Milton Hoodie",
+    "id": "hoodie-06",
+    "name": "Soul Light",
+    "nameAr": "Soul Light",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-06.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-06.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-07",
+    "name": "404 Not Found",
+    "nameAr": "404 Not Found",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-07.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-07.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-08",
+    "name": "Swwp",
+    "nameAr": "Swwp",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-08.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-08.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-09",
+    "name": "Blooming Flowers",
+    "nameAr": "Blooming Flowers",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-09.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-09.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-10",
+    "name": "Saudi Arabia",
+    "nameAr": "Saudi Arabia",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-10.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-10.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-11",
+    "name": "Roll",
+    "nameAr": "Roll",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-11.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-11.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-12",
+    "name": "Harry Potter",
+    "nameAr": "Harry Potter",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-12.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-12.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-13",
+    "name": "Disappointed But Not Surprised",
+    "nameAr": "Disappointed But Not Surprised",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-13.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-13.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-14",
+    "name": "Billie Eilish",
+    "nameAr": "Billie Eilish",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-14.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-14.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-15",
+    "name": "Power",
+    "nameAr": "Power",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-15.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-15.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-16",
+    "name": "Balenciaga",
+    "nameAr": "Balenciaga",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-16.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-16.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-17",
+    "name": "Make Dope Stuff Every Day",
+    "nameAr": "Make Dope Stuff Every Day",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-17.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-17.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-18",
+    "name": "The Real Boss",
+    "nameAr": "The Real Boss",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-18.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-18.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-19",
+    "name": "Calvin Klein (CK)",
+    "nameAr": "Calvin Klein (CK)",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-19.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-19.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-20",
+    "name": "Open Your Eyes",
+    "nameAr": "Open Your Eyes",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-20.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-20.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-21",
+    "name": "Focus Goal",
+    "nameAr": "Focus Goal",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-21.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-21.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-22",
+    "name": "Thank You",
+    "nameAr": "Thank You",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-22.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-22.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-23",
+    "name": "Culture of Ambition",
+    "nameAr": "Culture of Ambition",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-23.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-23.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-24",
+    "name": "Van Gogh – Starry Night",
+    "nameAr": "Van Gogh – Starry Night",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-24.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-24.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-25",
+    "name": "Out of Time",
+    "nameAr": "Out of Time",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-25.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-25.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-26",
+    "name": "Mafia – Dark",
+    "nameAr": "Mafia – Dark",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-26.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-26.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-27",
+    "name": "Trust No One",
+    "nameAr": "Trust No One",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-27.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-27.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-28",
+    "name": "Dragon",
+    "nameAr": "Dragon",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-28.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-28.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-29",
+    "name": "وجعتني المشاعر",
+    "nameAr": "وجعتني المشاعر",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-29.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-29.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "hoodie-30",
+    "name": "Respect – Roses",
+    "nameAr": "Respect – Roses",
+    "kind": "design",
+    "category": "hoodies",
+    "image": "assets/product-30.jpeg",
+    "colors": [
+      {
+        "name": "photo",
+        "nameAr": "كما في الصورة",
+        "hex": "#777777",
+        "image": "assets/product-30.jpeg"
+      }
+    ],
+    "price": 700,
+    "tag": "تصميم مطبوع"
+  },
+  {
+    "id": "custom-print-hoodie",
+    "name": "هودي ميلتون قطن 100%",
     "nameAr": "هودي ميلتون قطن 100%",
     "kind": "custom",
     "category": "hoodies",
-    "image": "assets/custom-hoodie-olive.jpeg",
+    "image": "assets/custom-white.jpeg",
     "colors": [
       {
-        "name": "custom-hoodie-olive.jpeg",
-        "nameAr": "زيتي",
-        "hex": "#075c48",
-        "image": "assets/custom-hoodie-olive.jpeg"
-      },
-      {
-        "name": "custom-hoodie-burgundy.jpeg",
-        "nameAr": "برجاندي",
-        "hex": "#71364f",
-        "image": "assets/custom-hoodie-burgundy.jpeg"
-      },
-      {
-        "name": "custom-hoodie-red.jpeg",
-        "nameAr": "نبيتي",
-        "hex": "#b4002e",
-        "image": "assets/custom-hoodie-red.jpeg"
-      },
-      {
-        "name": "custom-hoodie-white.jpeg",
+        "name": "white",
         "nameAr": "أبيض",
         "hex": "#f3f3f3",
-        "image": "assets/custom-hoodie-white.jpeg"
+        "image": "assets/custom-white.jpeg"
       },
       {
-        "name": "custom-hoodie-black.jpeg",
+        "name": "black",
         "nameAr": "أسود",
         "hex": "#171717",
-        "image": "assets/custom-hoodie-black.jpeg"
+        "image": "assets/custom-black.jpeg"
       },
       {
-        "name": "custom-hoodie-gray.jpeg",
+        "name": "olive",
+        "nameAr": "زيتي",
+        "hex": "#52634c",
+        "image": "assets/custom-olive.jpeg"
+      },
+      {
+        "name": "burgundy",
+        "nameAr": "نبيتي",
+        "hex": "#702b43",
+        "image": "assets/custom-burgundy.jpeg"
+      },
+      {
+        "name": "gray",
         "nameAr": "جراي",
-        "hex": "#77849d",
-        "image": "assets/custom-hoodie-gray.jpeg"
+        "hex": "#85898e",
+        "image": "assets/custom-gray.jpeg"
+      },
+      {
+        "name": "maroon",
+        "nameAr": "برجاندي",
+        "hex": "#71364f",
+        "image": "assets/custom-maroon.jpeg"
       }
     ],
     "price": 800,
-    "currency": "EGP",
-    "sizes": [
-      "M",
-      "L",
-      "XL",
-      "2XL"
-    ],
-    "description": "سادة، والطباعة حسب الطلب. ارفع صورة التصميم الذي تريد طباعته.",
     "tag": "طباعة حسب الطلب"
   }
 ];
