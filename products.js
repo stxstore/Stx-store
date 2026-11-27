@@ -19,8 +19,8 @@ window.STX_PRODUCTS = [
   },
   {
     "id": "hoodie-02",
-    "name": "Billie Eilish",
-    "nameAr": "Billie Eilish",
+    "name": "Calvin Klein (CK)",
+    "nameAr": "Calvin Klein (CK)",
     "kind": "design",
     "category": "hoodies",
     "image": "assets/product-02.jpeg",
@@ -37,8 +37,8 @@ window.STX_PRODUCTS = [
   },
   {
     "id": "hoodie-03",
-    "name": "Calvin Klein (CK)",
-    "nameAr": "Calvin Klein (CK)",
+    "name": "Billie Eilish",
+    "nameAr": "Billie Eilish",
     "kind": "design",
     "category": "hoodies",
     "image": "assets/product-03.jpeg",
