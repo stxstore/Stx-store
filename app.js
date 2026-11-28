@@ -92,21 +92,38 @@ function addSelectedToCart(){
   $("#sizeSelect").style.borderColor="";
   if(!selectedDesignFile){$("#designUpload").focus();alert("من فضلك ارفع صورة التصميم اللي عايز تطبعه على الهودي.");return;}
   const qty = Math.max(1,Math.min(10,Number($("#qtySelect").value)||1));
+  if (typeof fbq === "function") {
+    fbq("track", "AddToCart", {
+      content_ids: [String(selectedProduct.id)],
+      content_name: selectedProduct.nameAr,
+      content_type: "product",
+      value: Number(selectedProduct.price) * qty,
+      currency: "EGP"
+    });
+  }
   cart.push({id:selectedProduct.id,nameAr:selectedProduct.nameAr,colorAr:selectedColor.nameAr,size,qty,image:selectedColor.image,price:selectedProduct.price,designFile:selectedDesignFile});
   updateCart(); closePanels();
   $("#cartDrawer").classList.add("open");overlay.classList.add("show");
 }
-async function checkout(){
+function checkout(){
   if(!cart.length){alert("أضف المنتج إلى السلة أولاً.");return;}
-  const lines = cart.map((p,i)=>`${i+1}) ${p.nameAr} - اللون: ${p.colorAr} - المقاس: ${p.size} - الكمية: ${p.qty} - السعر: ${p.price} جنيه`).join("\n");
-  const msg = `مرحباً STX STORE، أريد تأكيد الطلب:\n${lines}\n\nإجمالي المنتجات: ${cart.reduce((n,p)=>n+p.qty*p.price,0)} جنيه.\nصورة التصميم المطلوب طباعته مرفقة مع المشاركة.`;
-  const files = cart.map(x=>x.designFile).filter(Boolean);
-  if(files.length && navigator.share && navigator.canShare && navigator.canShare({files})){
-    try { await navigator.share({title:"طلب STX STORE",text:msg,files}); return; }
-    catch(e){ if(e.name==="AbortError") return; }
+  if (typeof fbq === "function") {
+    fbq("track", "InitiateCheckout", {
+      content_ids: cart.map(p => String(p.id)),
+      content_type: "product",
+      num_items: cart.reduce((n, p) => n + p.qty, 0),
+      value: cart.reduce((n, p) => n + p.qty * Number(p.price || 0), 0),
+      currency: "EGP"
+    });
   }
-  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg+"\nمن فضلكم، سأرسل صورة التصميم في الرسالة التالية.")}`,"_blank","noopener");
+  const lines = cart.map((p,i)=>`${i+1}) ${p.nameAr} - اللون: ${p.colorAr} - المقاس: ${p.size} - الكمية: ${p.qty} - السعر: ${p.price} جنيه`).join("\\n");
+  const hasDesign = cart.some(p => p.designFile);
+  const msg = `مرحباً STX STORE، أريد تأكيد الطلب:\\n${lines}\\n\\nإجمالي المنتجات: ${cart.reduce((n,p)=>n+p.qty*p.price,0)} جنيه.${hasDesign ? "\\nسأرسل صورة التصميم في الرسالة التالية." : ""}`;
+  // Open the store's configured WhatsApp number directly (no share-sheet step).
+  if (typeof fbq === "function") fbq("track", "Contact");
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
+
 $("#searchInput").addEventListener("input",e=>{
   const q=e.target.value.trim().toLowerCase();
   grid.querySelectorAll(".product-card").forEach(card=>card.hidden=!card.textContent.toLowerCase().includes(q));
@@ -127,3 +144,10 @@ $("#designUpload").addEventListener("change",e=>{
 $("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
 document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
 renderProducts();updateCart();
+
+// Meta Pixel: track clicks on WhatsApp links as Contact (not as Purchase).
+document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+  link.addEventListener("click", () => {
+    if (typeof fbq === "function") fbq("track", "Contact");
+  });
+});
