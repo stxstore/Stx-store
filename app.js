@@ -15,7 +15,7 @@ function renderProducts(){
       <div class="product-image">
         <img src="${p.image}" alt="${p.nameAr}" loading="lazy">
         <span class="product-tag">${p.tag || "هودي"}</span>
-        <div class="quick-view">${p.kind === "custom" ? "اختار اللون وارفع تصميمك +" : "اطلب المنتج ↗️"}</div>
+        <div class="quick-view">${p.kind === "custom" ? "اختار اللون وارفع تصميمك +" : "أضف إلى عربة التسوق +"}</div>
       </div>
       <div class="product-info">
         <div><h3>${p.nameAr}</h3><p>${p.kind === "custom" ? "ميلتون قطن 100% · طباعة حسب الطلب" : "هودي بتصميم مطبوع"}</p></div>
@@ -54,7 +54,7 @@ function openProduct(id){
   $("#modalThumbnails").querySelectorAll(".modal-thumb").forEach(b => b.addEventListener("click", () => setMainImage(selectedProduct.colors.find(c => c.name === b.dataset.color))));
   const custom = selectedProduct.kind === "custom";
   document.querySelectorAll(".custom-only").forEach(el => el.hidden = !custom);
-  $("#addToCart").textContent = custom ? "أضف إلى السلة ＋" : "استفسر عن المنتج على واتساب ↗";
+  $("#addToCart").textContent = "أضف إلى عربة التسوق ＋";
   $(".product-description").textContent = custom
     ? "هودي ميلتون قطن 100% سادة — الطباعة حسب الطلب."
     : "هودي بتصميم مطبوع. السعر 700 جنيه.";
@@ -82,15 +82,14 @@ function updateCart(){
 }
 function addSelectedToCart(){
   if(!selectedProduct || !selectedColor) return;
-  if(selectedProduct.kind !== "custom"){
-    const msg = `مرحباً STX STORE، أريد الاستفسار عن ${selectedProduct.nameAr} باللون ${selectedColor.nameAr}. من فضلكم ابعتولي السعر والمقاسات المتاحة.`;
-    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
-    return;
-  }
   const size = $("#sizeSelect").value;
   if(!size){$("#sizeSelect").focus();$("#sizeSelect").style.borderColor="#a04444";return;}
   $("#sizeSelect").style.borderColor="";
-  if(!selectedDesignFile){$("#designUpload").focus();alert("من فضلك ارفع صورة التصميم اللي عايز تطبعه على الهودي.");return;}
+  if(selectedProduct.kind === "custom" && !selectedDesignFile){
+    $("#designUpload").focus();
+    alert("من فضلك ارفع صورة التصميم اللي عايز تطبعه على الهودي.");
+    return;
+  }
   const qty = Math.max(1,Math.min(10,Number($("#qtySelect").value)||1));
   if (typeof fbq === "function") {
     fbq("track", "AddToCart", {
