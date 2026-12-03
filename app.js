@@ -116,9 +116,9 @@ function checkout(){
       currency: "EGP"
     });
   }
-  const lines = cart.map((p,i)=>`${i+1}) ${p.nameAr} - اللون: ${p.colorAr} - المقاس: ${p.size} - الكمية: ${p.qty} - السعر: ${p.price} جنيه`).join("\\n");
+  const lines = cart.map((p,i)=>`${cart.length > 1 ? `${i+1}) ` : ""}اسم القطعه: ${p.nameAr}\nاللون: ${p.colorAr}\nالمقاس: ${p.size}\nالسعر: ${p.price} جنيه\nالكمية: ${p.qty}`).join("\n\n");
   const hasDesign = cart.some(p => p.designFile);
-  const msg = `مرحباً STX STORE، أريد تأكيد الطلب:\\n${lines}\\n\\nإجمالي المنتجات: ${cart.reduce((n,p)=>n+p.qty*p.price,0)} جنيه.${hasDesign ? "\\nسأرسل صورة التصميم في الرسالة التالية." : ""}`;
+  const msg = `مرحبًا STX STORE 🩶\nأريد تأكيد الطلب:\n\n${lines}\n\nالاسم: \nالمحافظة: \nالعنوان: \nرقم الهاتف: ${hasDesign ? "\n\nسأرسل صورة التصميم في الرسالة التالية." : ""}`;
   // Open the store's configured WhatsApp number directly (no share-sheet step).
   if (typeof fbq === "function") fbq("track", "Contact");
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
