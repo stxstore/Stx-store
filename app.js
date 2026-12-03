@@ -15,7 +15,7 @@ function renderProducts(){
       <div class="product-image">
         <img src="${p.image}" alt="${p.nameAr}" loading="lazy">
         <span class="product-tag">${p.tag || "هودي"}</span>
-        <div class="quick-view">${p.kind === "custom" ? "اختار اللون وارفع تصميمك +" : "أضف إلى عربة التسوق +"}</div>
+        <div class="quick-view">${p.kind === "custom" ? "اختار اللون وارفع تصميمك +" : "اطلب المنتج ↗️"}</div>
       </div>
       <div class="product-info">
         <div><h3>${p.nameAr}</h3><p>${p.kind === "custom" ? "ميلتون قطن 100% · طباعة حسب الطلب" : "هودي بتصميم مطبوع"}</p></div>
@@ -54,7 +54,7 @@ function openProduct(id){
   $("#modalThumbnails").querySelectorAll(".modal-thumb").forEach(b => b.addEventListener("click", () => setMainImage(selectedProduct.colors.find(c => c.name === b.dataset.color))));
   const custom = selectedProduct.kind === "custom";
   document.querySelectorAll(".custom-only").forEach(el => el.hidden = !custom);
-  $("#addToCart").textContent = "أضف إلى عربة التسوق ＋";
+  $("#addToCart").innerHTML = "أضف إلى عربة التسوق <span>＋</span>";
   $(".product-description").textContent = custom
     ? "هودي ميلتون قطن 100% سادة — الطباعة حسب الطلب."
     : "هودي بتصميم مطبوع. السعر 700 جنيه.";
@@ -100,12 +100,24 @@ function addSelectedToCart(){
       currency: "EGP"
     });
   }
-  cart.push({id:selectedProduct.id,nameAr:selectedProduct.nameAr,colorAr:selectedColor.nameAr,size,qty,image:selectedColor.image,price:selectedProduct.price,designFile:selectedDesignFile});
-  updateCart(); closePanels();
-  $("#cartDrawer").classList.add("open");overlay.classList.add("show");
+  cart.push({
+    id:selectedProduct.id,
+    nameAr:selectedProduct.nameAr,
+    colorAr:selectedColor.nameAr,
+    size,
+    qty,
+    image:selectedColor.image,
+    price:Number(selectedProduct.price),
+    designFile:selectedDesignFile
+  });
+  updateCart();
+  closePanels();
+  $("#cartDrawer").classList.add("open");
+  overlay.classList.add("show");
 }
+
 function checkout(){
-  if(!cart.length){alert("أضف المنتج إلى السلة أولاً.");return;}
+  if(!cart.length){alert("أضف المنتج إلى عربة التسوق أولاً.");return;}
   if (typeof fbq === "function") {
     fbq("track", "InitiateCheckout", {
       content_ids: cart.map(p => String(p.id)),
@@ -115,10 +127,12 @@ function checkout(){
       currency: "EGP"
     });
   }
-  const lines = cart.map((p,i)=>`${cart.length > 1 ? `${i+1}) ` : ""}اسم القطعه: ${p.nameAr}\nاللون: ${p.colorAr}\nالمقاس: ${p.size}\nالسعر: ${p.price} جنيه\nالكمية: ${p.qty}`).join("\n\n");
+  const lines = cart.map((p,i) =>
+    `${i+1})\nاسم القطعه: ${p.nameAr}\nاللون: ${p.colorAr}\nالمقاس: ${p.size}\nالكمية: ${p.qty}\nالسعر: ${p.price} جنيه للقطعة — الإجمالي: ${p.price*p.qty} جنيه`
+  ).join("\n\n");
   const hasDesign = cart.some(p => p.designFile);
-  const msg = `مرحبًا STX STORE 🩶\nأريد تأكيد الطلب:\n\n${lines}\n\nالاسم: \nالمحافظة: \nالعنوان: \nرقم الهاتف: ${hasDesign ? "\n\nسأرسل صورة التصميم في الرسالة التالية." : ""}`;
-  // Open the store's configured WhatsApp number directly (no share-sheet step).
+  const total = cart.reduce((n,p)=>n+p.qty*p.price,0);
+  const msg = `مرحبًا stx store 🩶\nأريد تأكيد الطلب:\n\n${lines}\n\nإجمالي الطلب: ${total} جنيه\n\nالاسم: \nالمحافظة: \nالعنوان: \nرقم الهاتف: \n${hasDesign ? "\nسأرسل صورة تصميم الهودي المخصص في الرسالة التالية." : ""}`;
   if (typeof fbq === "function") fbq("track", "Contact");
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
